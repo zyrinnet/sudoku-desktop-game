@@ -258,4 +258,11 @@ public class SudokuBoardTest {
         assertFalse(sudokuBoard.equals(clonedBoard));
         assertNotEquals(sudokuBoard.hashCode(), clonedBoard.hashCode());
     }
+
+    @Test
+    void testEndGame() {
+        // pass in an unfilled board to see if that triggers the end of a game
+        SudokuBoard unFilledBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+        assertFalse(unFilledBoard.checkEndGame());
+    }
 }
